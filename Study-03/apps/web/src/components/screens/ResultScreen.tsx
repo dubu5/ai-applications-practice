@@ -1,21 +1,66 @@
-import { GameSession, Question } from '../../features/quiz/types';
+import { useEffect, useState, useRef } from 'react';
+import { GameSession } from '../../features/quiz/types';
 import { calculateCategoryStats } from '../../features/quiz/scoreCalculator';
+import { saveGameRecord, updateExperience, getPersonalRank } from '../../features/gameData/gameDataStorage';
 import Button from '../common/Button';
 
 interface ResultScreenProps {
   session: GameSession;
-  questions: Question[];
   onRestart: () => void;
+  onViewLeaderboard?: () => void;
 }
 
 const CATEGORIES = [
-  { name: '한국사', icon: '🏛️' },
-  { name: '과학', icon: '🔬' },
-  { name: '지리', icon: '🌍' },
-  { name: '일반상식', icon: '💡' },
-];
+  { name: '한국사', key: 'history', icon: '🏛️' },
+  { name: '과학', key: 'science', icon: '🔬' },
+  { name: '지리', key: 'geography', icon: '🌍' },
+  { name: '일반상식', key: 'general', icon: '💡' },
+] as const;
 
-const ResultScreen = ({ session, questions, onRestart }: ResultScreenProps) => {
+const ResultScreen = ({ session, onRestart, onViewLeaderboard }: ResultScreenProps) => {
+  const [personalRank, setPersonalRank] = useState<number | null>(null);
+  const [experience, setExperience] = useState<number>(0);
+  const savedRef = useRef(false);
+
+  useEffect(() => {
+    if (savedRef.current) return;
+    savedRef.current = true;
+    // 1. 게임 결과를 GameResult 형식으로 변환
+    const categoryResults = CATEGORIES.map((category, index) => {
+      const startIdx = index * 10;
+      const endIdx = startIdx + 10;
+      const categoryAnswers = session.answers.slice(startIdx, endIdx);
+      const stats = calculateCategoryStats(categoryAnswers);
+      return {
+        category: category.key,
+        totalQuestions: stats.totalQuestions,
+        correctAnswers: stats.correctAnswers,
+        score: stats.score,
+      };
+    });
+
+    const gameResult = {
+      sessionId: session.sessionId,
+      nickname: session.nickname,
+      totalScore: session.totalScore,
+      totalTimeMs: session.answers.reduce((sum, a) => sum + (15000 - a.timeRemainingMs), 0),
+      categoryResults,
+      finishedAt: Date.now(),
+    };
+
+    // 2. 게임 기록 저장
+    saveGameRecord(gameResult);
+
+    // 3. 경험치 업데이트 (점수 / 10)
+    const exp = Math.floor(session.totalScore / 10);
+    updateExperience(exp);
+    setExperience(exp);
+
+    // 4. 개인 순위 계산
+    const rank = getPersonalRank(session.nickname, { period: 'all', limit: 1000 });
+    setPersonalRank(rank);
+  }, []);
+
   const totalTimeSeconds = Math.round(session.answers.reduce((sum, a) => sum + (15000 - a.timeRemainingMs), 0) / 1000);
   const categoryResults = CATEGORIES.map((category, index) => {
     const startIdx = index * 10;
@@ -26,6 +71,7 @@ const ResultScreen = ({ session, questions, onRestart }: ResultScreenProps) => {
   });
 
   const scorePercentage = (session.totalScore / 600) * 100;
+  const correctCount = session.answers.filter(a => a.isCorrect).length;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-blue-100 p-4">
@@ -33,7 +79,12 @@ const ResultScreen = ({ session, questions, onRestart }: ResultScreenProps) => {
         {/* Header */}
         <div className="text-center mb-8">
           <h2 className="text-4xl font-bold text-gray-800 mb-4">🎉 게임 완료!</h2>
-          <p className="text-xl text-gray-600 mb-6">{session.nickname}님</p>
+          <p className="text-xl text-gray-600 mb-2">{session.nickname}님</p>
+          {personalRank && (
+            <p className="text-lg text-blue-600 font-semibold">
+              🏆 현재 순위: {personalRank}등
+            </p>
+          )}
         </div>
 
         {/* Main Score */}
@@ -59,7 +110,7 @@ const ResultScreen = ({ session, questions, onRestart }: ResultScreenProps) => {
           <div className="grid grid-cols-3 gap-4 mb-8">
             <div className="text-center p-4 bg-gray-100 rounded-lg">
               <p className="text-sm text-gray-600 mb-1">총 정답</p>
-              <p className="text-2xl font-bold">{session.answers.filter(a => a.isCorrect).length}</p>
+              <p className="text-2xl font-bold">{correctCount}</p>
               <p className="text-xs text-gray-500">/ 40</p>
             </div>
             <div className="text-center p-4 bg-gray-100 rounded-lg">
@@ -69,10 +120,18 @@ const ResultScreen = ({ session, questions, onRestart }: ResultScreenProps) => {
             <div className="text-center p-4 bg-gray-100 rounded-lg">
               <p className="text-sm text-gray-600 mb-1">정답률</p>
               <p className="text-2xl font-bold">
-                {Math.round((session.answers.filter(a => a.isCorrect).length / 40) * 100)}%
+                {Math.round((correctCount / 40) * 100)}%
               </p>
             </div>
           </div>
+
+          {/* Experience Gained */}
+          {experience > 0 && (
+            <div className="text-center p-4 bg-yellow-50 rounded-lg border-2 border-yellow-300">
+              <p className="text-sm text-gray-600">경험치 획득</p>
+              <p className="text-3xl font-bold text-yellow-600">+{experience} EXP</p>
+            </div>
+          )}
         </div>
 
         {/* Category Results */}
@@ -114,6 +173,16 @@ const ResultScreen = ({ session, questions, onRestart }: ResultScreenProps) => {
           >
             다시 하기
           </Button>
+          {onViewLeaderboard && (
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={onViewLeaderboard}
+              className="w-full text-lg font-bold"
+            >
+              🏆 순위 확인
+            </Button>
+          )}
         </div>
       </div>
     </div>

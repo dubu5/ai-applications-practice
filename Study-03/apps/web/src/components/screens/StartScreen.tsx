@@ -21,21 +21,7 @@ const StartScreen = ({ onStart }: StartScreenProps) => {
             onClick={onStart}
             className="w-full max-w-xs text-lg font-bold"
           >
-            게임 시작
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            className="w-full max-w-xs text-lg font-bold"
-          >
-            순위표
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            className="w-full max-w-xs text-lg font-bold"
-          >
-            게임 방법
+            🎮 게임 시작
           </Button>
         </div>
 

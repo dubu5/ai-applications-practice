@@ -3,6 +3,8 @@ import questions from './data/questions.json';
 import { Question, GameSession } from './features/quiz/types';
 import { extractQuestionsPerCategory, initGameSession } from './features/quiz/quizEngine';
 import { saveSession, loadSession, clearSession, saveNickname, loadNickname } from './features/storage/sessionStorage';
+import { loadProfile } from './features/gameData/gameDataStorage';
+import { UserProfile } from './features/gameData/types';
 import StartScreen from './components/screens/StartScreen';
 import NicknameScreen from './components/screens/NicknameScreen';
 import GameRulesScreen from './components/screens/GameRulesScreen';
@@ -11,18 +13,27 @@ import QuizScreen from './components/screens/QuizScreen';
 import FeedbackScreen from './components/screens/FeedbackScreen';
 import CategorySummaryScreen from './components/screens/CategorySummaryScreen';
 import ResultScreen from './components/screens/ResultScreen';
+import LeaderboardScreen from './components/screens/LeaderboardScreen';
+import StatisticsScreen from './components/screens/StatisticsScreen';
+import ProfileScreen from './components/screens/ProfileScreen';
 
 type ScreenType = 'start' | 'nickname' | 'rules' | 'category-intro' | 'quiz' | 'feedback' | 'category-summary' | 'result';
+type ModalType = 'leaderboard' | 'statistics' | 'profile' | null;
 
 function App() {
   const [screen, setScreen] = useState<ScreenType>('start');
   const [session, setSession] = useState<GameSession | null>(null);
   const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
   const [savedNickname, setSavedNickname] = useState<string>('');
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [openModal, setOpenModal] = useState<ModalType>(null);
 
   useEffect(() => {
     const saved = loadNickname();
     if (saved) setSavedNickname(saved);
+
+    const profile = loadProfile();
+    if (profile) setUserProfile(profile);
 
     const activeSession = loadSession();
     if (activeSession && activeSession.currentQuestionIndex < 40) {
@@ -120,18 +131,63 @@ function App() {
   };
 
   if (!session || quizQuestions.length === 0) {
-    if (screen === 'start') {
-      return <StartScreen onStart={handleStartGame} />;
-    }
-    if (screen === 'nickname') {
-      return <NicknameScreen defaultNickname={savedNickname} onSubmit={handleNicknameSubmit} />;
-    }
-    if (screen === 'rules') {
-      return <GameRulesScreen onNext={handleRulesNext} />;
-    }
-  }
+    if (screen === 'start' || screen === 'nickname' || screen === 'rules') {
+      const MainScreenComponent =
+        screen === 'start' ? <StartScreen onStart={handleStartGame} /> :
+        screen === 'nickname' ? <NicknameScreen defaultNickname={savedNickname} onSubmit={handleNicknameSubmit} /> :
+        <GameRulesScreen onNext={handleRulesNext} />;
 
-  if (!session || quizQuestions.length === 0) {
+      return (
+        <div className="min-h-screen bg-gray-50">
+          {MainScreenComponent}
+
+          {/* Top Menu Bar */}
+          <div className="fixed top-0 right-0 p-4 z-40 flex gap-2">
+            <button
+              onClick={() => setOpenModal('statistics')}
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold"
+              title="통계"
+            >
+              📊
+            </button>
+            <button
+              onClick={() => setOpenModal('leaderboard')}
+              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-semibold"
+              title="순위"
+            >
+              🏆
+            </button>
+            <button
+              onClick={() => setOpenModal('profile')}
+              className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition font-semibold"
+              title="프로필"
+            >
+              👤
+            </button>
+          </div>
+
+          {/* Modals */}
+          {openModal === 'leaderboard' && (
+            <LeaderboardScreen
+              nickname={userProfile?.nickname}
+              onClose={() => setOpenModal(null)}
+            />
+          )}
+          {openModal === 'statistics' && (
+            <StatisticsScreen
+              nickname={userProfile?.nickname}
+              onClose={() => setOpenModal(null)}
+            />
+          )}
+          {openModal === 'profile' && (
+            <ProfileScreen
+              onClose={() => setOpenModal(null)}
+              onProfileUpdate={(profile) => setUserProfile(profile)}
+            />
+          )}
+        </div>
+      );
+    }
     return <div>로딩 중...</div>;
   }
 
@@ -173,8 +229,28 @@ function App() {
       {screen === 'result' && (
         <ResultScreen
           session={session}
-          questions={quizQuestions}
           onRestart={handleGameRestart}
+          onViewLeaderboard={() => setOpenModal('leaderboard')}
+        />
+      )}
+
+      {/* Modals */}
+      {openModal === 'leaderboard' && (
+        <LeaderboardScreen
+          nickname={userProfile?.nickname}
+          onClose={() => setOpenModal(null)}
+        />
+      )}
+      {openModal === 'statistics' && (
+        <StatisticsScreen
+          nickname={userProfile?.nickname}
+          onClose={() => setOpenModal(null)}
+        />
+      )}
+      {openModal === 'profile' && (
+        <ProfileScreen
+          onClose={() => setOpenModal(null)}
+          onProfileUpdate={(profile) => setUserProfile(profile)}
         />
       )}
     </div>

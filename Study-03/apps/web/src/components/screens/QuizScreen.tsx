@@ -52,7 +52,7 @@ const QuizScreen = ({
     submitAnswer(index, timeRemaining);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyPress = (e: React.KeyboardEvent | KeyboardEvent) => {
     if (isAnswered || selectedIndex !== null) return;
     const key = parseInt(e.key);
     if (key >= 1 && key <= 4) {
@@ -61,8 +61,9 @@ const QuizScreen = ({
   };
 
   useEffect(() => {
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
+    const handler = (e: KeyboardEvent) => handleKeyPress(e);
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
   }, [isAnswered, selectedIndex, timeRemaining]);
 
   return (

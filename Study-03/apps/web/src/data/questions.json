@@ -121,6 +121,17 @@
     "active": true
   },
   {
+    "id": "history_012",
+    "category": "history",
+    "question": "삼국통일 과정에서 신라가 당나라와 연합하여 멸망시킨 백제의 멸망 연도는?",
+    "choices": ["668년", "672년", "660년", "676년"],
+    "answerIndex": 2,
+    "explanation": "백제는 660년 나당연합군에 의해 멸망했습니다. 신라가 나당연합으로 백제를 멸망시킨 후, 668년 고구려 멸망, 그리고 676년 당나라군을 격퇴하여 삼국통일을 완성했습니다.",
+    "difficulty": "hard",
+    "source": "한국사 교과서",
+    "active": true
+  },
+  {
     "id": "science_001",
     "category": "science",
     "question": "물의 끓는점은 몇 도인가? (표준 대기압 하에서)",

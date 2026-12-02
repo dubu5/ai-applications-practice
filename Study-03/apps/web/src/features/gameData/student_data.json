@@ -1,0 +1,451 @@
+{
+  "students": [
+    {
+      "id": "student_001",
+      "name": "김철수",
+      "email": "kim.chulsu@school.edu",
+      "joinDate": "2026-10-01",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-25T10:30:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 40,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-26T14:15:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 35,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-27T09:45:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:20:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_002",
+      "name": "이영희",
+      "email": "lee.younghee@school.edu",
+      "joinDate": "2026-10-01",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-25T10:25:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-26T14:10:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 40,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-27T09:50:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:15:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_003",
+      "name": "박민준",
+      "email": "park.minjun@school.edu",
+      "joinDate": "2026-10-02",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 40,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-25T10:35:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 41,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-26T14:20:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 38,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-27T09:55:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:25:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_004",
+      "name": "최은정",
+      "email": "choi.eunjeong@school.edu",
+      "joinDate": "2026-10-03",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 38,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-25T10:40:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 39,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-26T14:25:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 32,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-27T10:00:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:30:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_005",
+      "name": "정수진",
+      "email": "jung.sujin@school.edu",
+      "joinDate": "2026-10-05",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 38,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-25T10:45:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 35,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-26T14:30:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 30,
+          "maxScore": 42,
+          "attempts": 4,
+          "timestamp": "2026-11-27T10:05:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:35:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_006",
+      "name": "한나영",
+      "email": "han.nayoung@school.edu",
+      "joinDate": "2026-10-06",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 36,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-25T10:50:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 37,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-26T14:35:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 28,
+          "maxScore": 42,
+          "attempts": 5,
+          "timestamp": "2026-11-27T10:10:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:40:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_007",
+      "name": "조현우",
+      "email": "jo.hyunwoo@school.edu",
+      "joinDate": "2026-10-07",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 34,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-25T10:55:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 36,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-26T14:40:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 25,
+          "maxScore": 42,
+          "attempts": 5,
+          "timestamp": "2026-11-27T10:15:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 40,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-28T11:45:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_008",
+      "name": "윤지은",
+      "email": "yoon.jieun@school.edu",
+      "joinDate": "2026-10-08",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 35,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-25T11:00:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 38,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-26T14:45:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 33,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-27T10:20:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 41,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T11:50:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_009",
+      "name": "서준호",
+      "email": "seo.junho@school.edu",
+      "joinDate": "2026-10-10",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 32,
+          "maxScore": 42,
+          "attempts": 4,
+          "timestamp": "2026-11-25T11:05:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 34,
+          "maxScore": 42,
+          "attempts": 3,
+          "timestamp": "2026-11-26T14:50:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 20,
+          "maxScore": 42,
+          "attempts": 5,
+          "timestamp": "2026-11-27T10:25:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 40,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-28T11:55:00Z"
+        }
+      ]
+    },
+    {
+      "id": "student_010",
+      "name": "김소연",
+      "email": "kim.soyeon@school.edu",
+      "joinDate": "2026-10-12",
+      "scores": [
+        {
+          "quizId": "quiz_001",
+          "category": "history",
+          "difficulty": 2,
+          "score": 39,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-25T11:10:00Z"
+        },
+        {
+          "quizId": "quiz_002",
+          "category": "science",
+          "difficulty": 2,
+          "score": 40,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-26T14:55:00Z"
+        },
+        {
+          "quizId": "quiz_003",
+          "category": "geography",
+          "difficulty": 3,
+          "score": 36,
+          "maxScore": 42,
+          "attempts": 2,
+          "timestamp": "2026-11-27T10:30:00Z"
+        },
+        {
+          "quizId": "quiz_004",
+          "category": "general",
+          "difficulty": 1,
+          "score": 42,
+          "maxScore": 42,
+          "attempts": 1,
+          "timestamp": "2026-11-28T12:00:00Z"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalStudents": 10,
+    "lastUpdated": "2026-11-28T12:00:00Z",
+    "schoolName": "VibeCoding 초등학교",
+    "classYear": "2026",
+    "semester": "2"
+  }
+}

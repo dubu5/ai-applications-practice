@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
 interface TimerProps {
   initialMs: number;
@@ -8,10 +8,20 @@ interface TimerProps {
 
 const Timer = ({ initialMs, onTimeUp, onTick }: TimerProps) => {
   const [timeRemainingMs, setTimeRemainingMs] = useState(initialMs);
+  const onTimeUpRef = useRef(onTimeUp);
+  const onTickRef = useRef(onTick);
+
+  useEffect(() => {
+    onTimeUpRef.current = onTimeUp;
+  }, [onTimeUp]);
+
+  useEffect(() => {
+    onTickRef.current = onTick;
+  }, [onTick]);
 
   useEffect(() => {
     if (timeRemainingMs <= 0) {
-      onTimeUp();
+      onTimeUpRef.current();
       return;
     }
 
@@ -19,16 +29,16 @@ const Timer = ({ initialMs, onTimeUp, onTick }: TimerProps) => {
       setTimeRemainingMs(prev => {
         const newTime = prev - 100;
         if (newTime <= 0) {
-          onTimeUp();
+          onTimeUpRef.current();
           return 0;
         }
-        onTick?.(newTime);
+        onTickRef.current?.(newTime);
         return newTime;
       });
     }, 100);
 
     return () => clearInterval(interval);
-  }, [timeRemainingMs, onTimeUp, onTick]);
+  }, []);
 
   const seconds = Math.ceil(timeRemainingMs / 1000);
   const displaySeconds = Math.max(0, seconds);
