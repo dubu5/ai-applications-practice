@@ -53,7 +53,7 @@ foreach ($diff in @(1, 2, 3)) {
 Write-Host ""; Write-Host "Student Growth (Top 5)"; Write-Host ""
 $progress = @()
 foreach ($student in $data.students) {
-    if ($student.scores.Count -gt 1) {
+    if (@($student.scores).Count -gt 1) {
         $first = ($student.scores[0].score / $student.scores[0].maxScore) * 100
         $last = ($student.scores[-1].score / $student.scores[-1].maxScore) * 100
         $growth = [math]::Round($last - $first, 1)

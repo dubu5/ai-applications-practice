@@ -60,7 +60,7 @@ foreach ($student in $data.students) {
     # 카테고리별 성과
     $categoryStats = @{}
     foreach ($cat in @('history', 'science', 'geography', 'general')) {
-        $catScores = $student.scores | Where-Object { $_.category -eq $cat }
+        $catScores = @($student.scores | Where-Object { $_.category -eq $cat })
         if ($catScores.Count -gt 0) {
             $catScore = ($catScores | Measure-Object -Property score -Sum).Sum
             $catMax = ($catScores | Measure-Object -Property maxScore -Sum).Sum
@@ -95,10 +95,10 @@ if ($Format -in ('csv', 'all')) {
     $rank = 1
     foreach ($s in $allStudents) {
         $grade = Get-RelativeGrade -rank $rank -totalCount $allStudents.Count
-        $hist = if ($s.Categories['history']) { $s.Categories['history'] } else { 0 }
-        $sci = if ($s.Categories['science']) { $s.Categories['science'] } else { 0 }
-        $geo = if ($s.Categories['geography']) { $s.Categories['geography'] } else { 0 }
-        $gen = if ($s.Categories['general']) { $s.Categories['general'] } else { 0 }
+        $hist = if ($s.Categories.ContainsKey('history') -and $null -ne $s.Categories['history']) { $s.Categories['history'] } else { 0 }
+        $sci = if ($s.Categories.ContainsKey('science') -and $null -ne $s.Categories['science']) { $s.Categories['science'] } else { 0 }
+        $geo = if ($s.Categories.ContainsKey('geography') -and $null -ne $s.Categories['geography']) { $s.Categories['geography'] } else { 0 }
+        $gen = if ($s.Categories.ContainsKey('general') -and $null -ne $s.Categories['general']) { $s.Categories['general'] } else { 0 }
 
         $csv += "$rank,$($s.Name),$($s.ID),$($s.Email),$($s.Score),$($s.MaxScore),$($s.Accuracy)%,$grade,$hist%,$sci%,$geo%,$gen%`r`n"
         $rank++
@@ -191,10 +191,10 @@ if ($Format -in ('pdf', 'all')) {
             'D' { "below-average" }
         }
 
-        $hist = if ($s.Categories['history']) { $s.Categories['history'] } else { 0 }
-        $sci = if ($s.Categories['science']) { $s.Categories['science'] } else { 0 }
-        $geo = if ($s.Categories['geography']) { $s.Categories['geography'] } else { 0 }
-        $gen = if ($s.Categories['general']) { $s.Categories['general'] } else { 0 }
+        $hist = if ($s.Categories.ContainsKey('history') -and $null -ne $s.Categories['history']) { $s.Categories['history'] } else { 0 }
+        $sci = if ($s.Categories.ContainsKey('science') -and $null -ne $s.Categories['science']) { $s.Categories['science'] } else { 0 }
+        $geo = if ($s.Categories.ContainsKey('geography') -and $null -ne $s.Categories['geography']) { $s.Categories['geography'] } else { 0 }
+        $gen = if ($s.Categories.ContainsKey('general') -and $null -ne $s.Categories['general']) { $s.Categories['general'] } else { 0 }
 
         $htmlContent += "            <tr>`r`n                <td>$rank</td>`r`n                <td>$($s.Name)</td>`r`n                <td>$($s.Score)/$($s.MaxScore)</td>`r`n                <td>$($s.Accuracy)%</td>`r`n                <td class='$gradeClass'>$grade</td>`r`n                <td>$hist%</td>`r`n                <td>$sci%</td>`r`n                <td>$geo%</td>`r`n                <td>$gen%</td>`r`n            </tr>`r`n"
         $rank++
@@ -246,10 +246,10 @@ if ($IncludeIndividual) {
     $rank = 1
     foreach ($s in $allStudents) {
         $grade = Get-RelativeGrade -rank $rank -totalCount $allStudents.Count
-        $hist = if ($s.Categories['history']) { $s.Categories['history'] } else { 0 }
-        $sci = if ($s.Categories['science']) { $s.Categories['science'] } else { 0 }
-        $geo = if ($s.Categories['geography']) { $s.Categories['geography'] } else { 0 }
-        $gen = if ($s.Categories['general']) { $s.Categories['general'] } else { 0 }
+        $hist = if ($s.Categories.ContainsKey('history') -and $null -ne $s.Categories['history']) { $s.Categories['history'] } else { 0 }
+        $sci = if ($s.Categories.ContainsKey('science') -and $null -ne $s.Categories['science']) { $s.Categories['science'] } else { 0 }
+        $geo = if ($s.Categories.ContainsKey('geography') -and $null -ne $s.Categories['geography']) { $s.Categories['geography'] } else { 0 }
+        $gen = if ($s.Categories.ContainsKey('general') -and $null -ne $s.Categories['general']) { $s.Categories['general'] } else { 0 }
 
         $individual = "Student Report`r`n"
         $individual += "Name,$($s.Name)`r`n"

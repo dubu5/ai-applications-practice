@@ -33,13 +33,13 @@ Write-Host ""; Write-Host "Performance Prediction"; Write-Host ""
 $growthRates = @()
 foreach ($s in $allStudents) {
     $so = $s.StudentObj
-    if ($so.scores.Count -gt 1) {
+    if (@($so.scores).Count -gt 1) {
         $first = ($so.scores[0].score / $so.scores[0].maxScore) * 100
         $last = ($so.scores[-1].score / $so.scores[-1].maxScore) * 100
         $growthRates += ($last - $first)
     }
 }
-$avgGrowth = if ($growthRates.Count -gt 0) { [math]::Round(($growthRates | Measure-Object -Average).Average, 1) } else { 0 }
+$avgGrowth = if (@($growthRates).Count -gt 0) { [math]::Round(($growthRates | Measure-Object -Average).Average, 1) } else { 0 }
 $oneWeek = [math]::Round($avgAcc + ($avgGrowth * 0.5), 1)
 $oneMonth = [math]::Round($avgAcc + ($avgGrowth * 2), 1)
 

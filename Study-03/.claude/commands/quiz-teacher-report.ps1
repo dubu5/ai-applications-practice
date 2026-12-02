@@ -97,7 +97,7 @@ foreach ($student in $data.students) {
 
     foreach ($cat in @('history', 'science', 'geography', 'general')) {
         $label = @{'history'='History'; 'science'='Science'; 'geography'='Geography'; 'general'='General Knowledge'}[$cat]
-        $catScores = $student.scores | Where-Object { $_.category -eq $cat }
+        $catScores = @($student.scores | Where-Object { $_.category -eq $cat })
         if ($catScores.Count -gt 0) {
             $catScore = ($catScores | Measure-Object -Property score -Sum).Sum
             $catMax = ($catScores | Measure-Object -Property maxScore -Sum).Sum
