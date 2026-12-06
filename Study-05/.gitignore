@@ -1,0 +1,31 @@
+# Environment variables - 절대 커밋하면 안 됨
+.env
+.env.local
+.env.*.local
+
+# 백업
+.backups/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Node.js
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db

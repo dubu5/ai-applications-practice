@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 공감 다이어리</title>
+<style>
+  :root {
+    --bg: #fbf5ea;
+    --card: #fffdf8;
+    --text: #4a3426;
+    --muted: #6f5a4b;
+    --peach: #f6c9a8;
+    --orange: #f2994a;
+    --orange-dark: #a8530f;
+    --brown: #7a4a2b;
+    --line: #ecdcc4;
+    --err-bg: #fdebe6;
+    --err-text: #8c2f1c;
+    --warn-bg: #fff1c9;
+    --warn-text: #6b4a00;
+    --shadow: 0 6px 20px rgba(122, 74, 43, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 56px; }
+  header { text-align: center; margin: 12px 0 24px; }
+  h1 { margin: 0; font-size: 1.8rem; color: var(--brown); letter-spacing: -0.5px; }
+  .sub { margin: 6px 0 0; color: var(--muted); }
+
+  .banner {
+    background: var(--warn-bg); color: var(--warn-text);
+    border: 2px solid #e8b92f; border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 20px; font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .banner[hidden] { display: none; }
+
+  .card {
+    background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
+    padding: 20px; margin-bottom: 24px; border: 1px solid var(--line);
+  }
+  label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--brown); }
+  .input-row { display: flex; gap: 10px; }
+  input[type="text"] {
+    flex: 1; min-width: 0; min-height: 48px;
+    padding: 10px 14px; font: inherit; color: var(--text);
+    background: #fff; border: 2px solid var(--line); border-radius: 14px;
+  }
+  input[type="text"]::placeholder { color: #8a7566; }
+  button {
+    font: inherit; min-height: 48px; border-radius: 14px; border: 0; cursor: pointer;
+  }
+  .primary {
+    background: var(--orange-dark); color: #fff; font-weight: 700;
+    padding: 10px 20px; white-space: nowrap;
+  }
+  .primary:hover:not(:disabled) { background: #8f430a; }
+  .primary:disabled { background: #cdb9a6; color: #5a4636; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+  .meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 480px) {
+    .input-row { flex-direction: column; }
+    .primary { width: 100%; }
+    h1 { font-size: 1.5rem; }
+  }
+
+  #result { min-height: 24px; margin-bottom: 24px; }
+  .loading {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .spinner {
+    width: 24px; height: 24px; flex: none; border-radius: 50%;
+    border: 4px solid var(--peach); border-top-color: var(--orange-dark);
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+  .error {
+    background: var(--err-bg); color: var(--err-text);
+    border: 2px solid #e9a493; border-radius: 20px; padding: 16px 20px;
+    font-weight: 600; overflow-wrap: anywhere;
+  }
+  .error small { display: block; font-weight: 400; margin-top: 4px; }
+
+  .result-card {
+    background: linear-gradient(180deg, #fff4e4, var(--card));
+    border: 1px solid var(--peach); border-radius: 24px; padding: 24px 20px;
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .big-emoji { font-size: 4rem; line-height: 1.1; }
+  .emo-name { font-size: 1.5rem; font-weight: 800; color: var(--brown); margin: 4px 0; }
+  .intensity { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 12px; color: var(--muted); font-size: 0.9rem; }
+  .dots { display: inline-flex; gap: 5px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #eadccb; border: 1px solid #c9a98c; }
+  .dot.on { background: var(--orange); border-color: var(--orange-dark); }
+  .msg { margin: 0; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .saved-note { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+  .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  h2 { margin: 0; font-size: 1.25rem; color: var(--brown); }
+  .ghost {
+    background: transparent; color: var(--err-text); border: 2px solid #e9a493;
+    padding: 6px 14px; font-weight: 600;
+  }
+  .ghost:hover { background: var(--err-bg); }
+  ul.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .entry {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; box-shadow: 0 3px 10px rgba(122, 74, 43, 0.08);
+  }
+  .entry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .when { color: var(--muted); font-size: 0.88rem; }
+  .entry-text { margin: 8px 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .entry-emo { color: var(--brown); font-weight: 700; }
+  .entry-msg { margin: 6px 0 0; color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .del {
+    background: transparent; color: var(--err-text); border: 1px solid #e9a493;
+    min-height: 44px; min-width: 64px; padding: 4px 14px;
+  }
+  .del:hover { background: var(--err-bg); }
+  .empty { text-align: center; color: var(--muted); padding: 28px 12px; background: var(--card); border: 1px dashed var(--peach); border-radius: 18px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌷 AI 공감 다이어리</h1>
+    <p class="sub">오늘 있었던 일을 한 줄로 적어 보세요. 마음을 읽고 따뜻하게 답해 드릴게요.</p>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <form id="form" class="card" novalidate>
+    <label for="diary">오늘의 한 줄</label>
+    <div class="input-row">
+      <input type="text" id="diary" maxlength="300" autocomplete="off" placeholder="예: 오랜만에 친구를 만나서 즐거웠다" aria-describedby="counter">
+      <button type="submit" id="submit" class="primary" disabled>감정 분석하기</button>
+    </div>
+    <div class="meta">
+      <span id="counter" aria-live="off">300자 남음</span>
+      <span id="hint">내용을 입력하면 버튼이 켜져요</span>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite" aria-atomic="true" aria-label="분석 결과"></section>
+
+  <section aria-labelledby="list-title">
+    <div class="list-head">
+      <h2 id="list-title">지난 일기</h2>
+      <button type="button" id="clear-all" class="ghost">전체 삭제</button>
+    </div>
+    <ul id="entries" class="entries"></ul>
+    <div id="empty" class="empty" hidden>아직 쓴 일기가 없어요. 오늘 하루를 한 줄로 남겨 볼까요? 🌱</div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'empathy-diary-entries';
+  var TIMEOUT_MS = 100000; // 서버 총 상한(90초)보다 길게
+
+  var form = document.getElementById('form');
+  var input = document.getElementById('diary');
+  var submitBtn = document.getElementById('submit');
+  var counter = document.getElementById('counter');
+  var hint = document.getElementById('hint');
+  var resultEl = document.getElementById('result');
+  var listEl = document.getElementById('entries');
+  var emptyEl = document.getElementById('empty');
+  var clearBtn = document.getElementById('clear-all');
+  var banner = document.getElementById('banner');
+
+  var entries = [];
+  var busy = false;
+  var storageOk = true;
+
+  /* ---------- 저장소 ---------- */
+  function loadEntries() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (e) { return e && typeof e === 'object'; }) : [];
+    } catch (e) {
+      storageOk = false;
+      return [];
+    }
+  }
+  function saveEntries() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    } catch (e) {
+      storageOk = false;
+    }
+  }
+
+  /* ---------- 유틸 ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function formatWhen(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+  function clampIntensity(n) {
+    n = Math.round(Number(n));
+    if (!isFinite(n)) n = 1;
+    return Math.min(5, Math.max(1, n));
+  }
+  function makeDots(n) {
+    var wrap = el('span', 'dots');
+    wrap.setAttribute('aria-hidden', 'true');
+    for (var i = 1; i <= 5; i++) wrap.appendChild(el('span', 'dot' + (i <= n ? ' on' : '')));
+    return wrap;
+  }
+
+  /* ---------- 배너 / 상태 ---------- */
+  function showBanner(text) {
+    banner.textContent = text;
+    banner.hidden = false;
+  }
+  function checkHealth() {
+    if (location.protocol === 'file:') {
+      showBanner('파일을 직접 열었어요. start.bat으로 서버를 실행하고 http://localhost:8765 로 접속하세요.');
+      return;
+    }
+    fetch('/api/health', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || j.ok !== true) {
+          showBanner('서버 상태가 이상해요. start.bat으로 서버를 다시 실행해 주세요.');
+        } else if (!j.has_key) {
+          showBanner('API 키(.env)가 없어요. .env 파일에 OPENROUTER_API_KEY를 넣고 서버를 다시 시작하세요.');
+        }
+      })
+      .catch(function () {
+        showBanner('서버가 실행 중이 아니거나 API 키(.env)가 없어요. start.bat으로 서버를 실행하고 http://localhost:8765 로 접속하세요.');
+      });
+  }
+
+  /* ---------- 입력 ---------- */
+  function updateInput() {
+    var len = input.value.length;
+    counter.textContent = (300 - len) + '자 남음';
+    var ok = input.value.trim().length > 0;
+    submitBtn.disabled = busy || !ok;
+    hint.textContent = busy ? '분석 중이에요…' : (ok ? '' : '내용을 입력하면 버튼이 켜져요');
+  }
+  input.addEventListener('input', updateInput);
+
+  /* ---------- 결과 렌더 ---------- */
+  var tickTimer = null;
+  function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+
+  function showLoading() {
+    resultEl.textContent = '';
+    var box = el('div', 'loading');
+    box.setAttribute('role', 'status');
+    box.appendChild(el('span', 'spinner'));
+    var t = el('span', '', 'AI가 마음을 읽고 있어요…');
+    box.appendChild(t);
+    resultEl.appendChild(box);
+    var start = Date.now();
+    stopTick();
+    tickTimer = setInterval(function () {
+      var s = Math.floor((Date.now() - start) / 1000);
+      var base = s < 15 ? 'AI가 마음을 읽고 있어요…' : 'AI가 답을 정성껏 쓰고 있어요. 조금만 기다려 주세요…';
+      t.textContent = base + ' (' + s + '초)';
+    }, 1000);
+  }
+  function showError(msg, extra) {
+    stopTick();
+    resultEl.textContent = '';
+    var box = el('div', 'error');
+    box.setAttribute('role', 'alert');
+    box.appendChild(el('span', '', msg));
+    if (extra) box.appendChild(el('small', '', extra));
+    resultEl.appendChild(box);
+  }
+  function showResult(r, savedOk) {
+    stopTick();
+    resultEl.textContent = '';
+    var card = el('div', 'result-card');
+    card.appendChild(el('div', 'big-emoji', r.emoji));
+    card.appendChild(el('div', 'emo-name', r.emotion));
+    var inten = el('div', 'intensity');
+    inten.appendChild(el('span', '', '감정 강도'));
+    inten.appendChild(makeDots(r.intensity));
+    inten.appendChild(el('span', '', r.intensity + '/5'));
+    card.appendChild(inten);
+    card.appendChild(el('p', 'msg', r.message));
+    if (!savedOk) card.appendChild(el('p', 'saved-note', '이 브라우저는 저장을 막고 있어서, 일기는 창을 닫으면 사라져요.'));
+    resultEl.appendChild(card);
+  }
+
+  /* ---------- 목록 ---------- */
+  function renderList() {
+    listEl.textContent = '';
+    emptyEl.hidden = entries.length > 0;
+    clearBtn.hidden = entries.length === 0;
+    entries.forEach(function (e) {
+      var li = el('li', 'entry');
+      var top = el('div', 'entry-top');
+      top.appendChild(el('span', 'when', formatWhen(e.createdAt)));
+      var del = el('button', 'del', '삭제');
+      del.type = 'button';
+      del.setAttribute('aria-label', '이 일기 삭제: ' + String(e.text || '').slice(0, 30));
+      del.addEventListener('click', function () {
+        if (window.confirm('이 일기를 삭제할까요? 되돌릴 수 없어요.')) {
+          entries = entries.filter(function (x) { return x !== e; });
+          saveEntries();
+          renderList();
+        }
+      });
+      top.appendChild(del);
+      li.appendChild(top);
+      li.appendChild(el('p', 'entry-text', String(e.text || '')));
+      li.appendChild(el('div', 'entry-emo', (e.emoji || '') + ' ' + (e.emotion || '') + (e.intensity ? ' · 강도 ' + clampIntensity(e.intensity) + '/5' : '')));
+      li.appendChild(el('p', 'entry-msg', String(e.message || '')));
+      listEl.appendChild(li);
+    });
+  }
+  clearBtn.addEventListener('click', function () {
+    if (entries.length && window.confirm('일기 ' + entries.length + '개를 모두 삭제할까요? 되돌릴 수 없어요.')) {
+      entries = [];
+      saveEntries();
+      renderList();
+    }
+  });
+
+  /* ---------- 분석 요청 ---------- */
+  function setBusy(b) {
+    busy = b;
+    form.setAttribute('aria-busy', b ? 'true' : 'false');
+    input.readOnly = b;
+    updateInput();
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var text = input.value.trim();
+    if (!text) { showError('내용을 한 줄 입력해 주세요.'); input.focus(); return; }
+    if (text.length > 300) text = text.slice(0, 300);
+
+    setBusy(true);
+    showLoading();
+
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
+    var status = 0;
+
+    fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ text: text }),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (res) {
+        status = res.status;
+        return res.json().then(function (j) { return { ok: res.ok, data: j }; });
+      })
+      .then(function (r) {
+        var d = r.data;
+        if (!r.ok || !d || typeof d !== 'object' || d.error) {
+          var m = d && typeof d.error === 'string' && d.error ? d.error :
+            (status === 429 ? '요청이 많아요. 잠시 후 다시 시도해 주세요.' : '분석 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');
+          showError(m);
+          return;
+        }
+        if (typeof d.emotion !== 'string' || typeof d.message !== 'string') {
+          showError('서버 응답 형식이 올바르지 않아요. 잠시 후 다시 시도해 주세요.');
+          return;
+        }
+        var entry = {
+          id: String(Date.now()) + Math.random().toString(36).slice(2, 7),
+          text: text,
+          emotion: d.emotion,
+          emoji: typeof d.emoji === 'string' && d.emoji ? d.emoji : '💭',
+          intensity: clampIntensity(d.intensity),
+          message: d.message,
+          createdAt: new Date().toISOString()
+        };
+        entries.unshift(entry);
+        saveEntries();
+        renderList();
+        showResult(entry, storageOk);
+        input.value = '';
+      })
+      .catch(function (err) {
+        if (err && err.name === 'AbortError') {
+          showError('응답이 너무 오래 걸려요. 잠시 후 다시 시도해 주세요.', '입력한 내용은 그대로 남아 있어요.');
+        } else {
+          showError('서버에 연결할 수 없어요.', 'start.bat으로 서버가 실행 중인지 확인하고, http://localhost:8765 로 접속했는지 확인해 주세요.');
+        }
+      })
+      .then(function () {
+        if (timer) clearTimeout(timer);
+        stopTick();
+        setBusy(false);
+        input.focus();
+      });
+  });
+
+  /* ---------- 시작 ---------- */
+  entries = loadEntries();
+  renderList();
+  updateInput();
+  checkHealth();
+})();
+</script>
+</body>
+</html>
