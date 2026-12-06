@@ -130,7 +130,7 @@ npm run dev:web       # http://localhost:5173
 
 ### 개요
 - 기술 스택: Python + Streamlit, OpenRouter(무료 비전 모델)
-- 단계: 1단계 이미지 인식 → 2단계 레시피 추천 → 3단계 회원가입/로그인(argon2 해시), 레시피 저장·즐겨찾기, 평점 (`app.py`에 구현, 데이터는 `data/*.json`)
+- 단계: 1단계 이미지 인식 → 2단계 레시피 추천 → 3단계 회원가입/로그인(argon2 해시), 프로필(소개글·요리 선호도), 레시피 저장·삭제, 평점·리뷰 (`app.py`에 핵심 기능만 구현, 데이터는 `data/*.json`. 요리 이력·즐겨찾기 토글 등은 미구현, `PRD_step3.md`의 후속 과제 참고)
 - 문서: `PRD_step1~3.md`, `RUN_GUIDE.md`, `API-TEST-REPORT.md`, `IMAGE-RECOGNITION-FINDINGS.md`
 
 ### 서브에이전트 (`Study-04/.claude/agents/`)
