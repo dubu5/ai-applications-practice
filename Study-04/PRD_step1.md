@@ -42,7 +42,7 @@
 **API 호출**:
 ```json
 {
-  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "google/gemma-4-31b-it:free",
   "messages": [
     {
       "role": "user",
@@ -68,10 +68,11 @@
 **파라미터 명세**:
 | 파라미터 | 값 | 설명 |
 |---------|-----|------|
-| `model` | `nvidia/nemotron-3.5-super-vl:free` | 비전 언어 모델 |
+| `model` | `google/gemma-4-31b-it:free` | 비전 언어 모델 (폴백: openrouter/free) |
 | `temperature` | 0.5 | 낮은 값 = 더 정확한 분석 |
 | `max_tokens` | 2000 이상 | 충분한 응답 길이 |
 | `timeout` | 60초 | API 타임아웃 |
+| `retry_logic` | 429 오류 시 | 5초 대기 후 최대 3회 재시도, 그 후 폴백 모델 사용 |
 
 ### 1.4 응답 파싱
 
@@ -119,8 +120,9 @@
 | 파일 형식 오류 | 지원 형식만 허용 (PNG, JPG, JPEG, WebP) |
 | 파일 크기 초과 | 20MB 제한 안내 및 거부 |
 | Base64 인코딩 실패 | 재시도 로직 (최대 3회) |
-| API 타임아웃 | 사용자 알림 및 재시도 버튼 제공 |
-| API 429 오류 | 대기 후 자동 재시도 (exponential backoff) |
+| API 타임아웃 | 5초 대기 후 재시도 (최대 3회) |
+| API 429 오류 | **5초 대기 후 자동 재시도 (최대 3회), 그 후 openrouter/free 폴백** |
+| 모델 404 오류 | 폴백 모델 (openrouter/free) 자동 전환 |
 | 빈 응답 | 이미지 품질 저하 알림 |
 
 ---
