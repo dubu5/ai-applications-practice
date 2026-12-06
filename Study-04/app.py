@@ -13,7 +13,6 @@ import os
 from dotenv import load_dotenv
 import pandas as pd
 from datetime import datetime
-import io
 from PIL import Image
 
 # 페이지 설정
@@ -29,10 +28,6 @@ st.markdown("""
     <style>
     .main {
         padding: 2rem;
-    }
-    .stTabs [data-baseweb="tab-list"] button {
-        font-size: 1.1rem;
-        padding: 1rem;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -57,7 +52,7 @@ def encode_image_to_base64(image_file) -> str:
     return base64.b64encode(image_bytes).decode('utf-8')
 
 
-def validate_image(image_file) -> tuple[bool, str]:
+def validate_image(image_file) -> tuple:
     """이미지 파일 검증"""
     allowed_formats = ["png", "jpg", "jpeg", "webp"]
     max_size = 20 * 1024 * 1024  # 20MB
@@ -145,6 +140,8 @@ def analyze_image_with_nemotron(base64_image: str, image_format: str) -> dict:
             return {"success": False, "error": "API 요청 한계 도달. 잠시 후 다시 시도해주세요."}
         elif response.status_code == 401:
             return {"success": False, "error": "API 키가 유효하지 않습니다."}
+        elif response.status_code == 422:
+            return {"success": False, "error": "API 오류: 요청 형식 오류 (422). 이미지 형식을 확인해주세요."}
         else:
             return {"success": False, "error": f"API 오류: {response.status_code}"}
     except Exception as e:
@@ -218,27 +215,7 @@ def display_results(result: dict):
         df = pd.DataFrame(ingredients)
 
         # 테이블 표시
-        st.dataframe(
-            df,
-            column_config={
-                "name": st.column_config.TextColumn("재료명", width=150),
-                "condition": st.column_config.SelectboxColumn(
-                    "상태",
-                    options=["신선", "상함", "알 수 없음"],
-                    width=100
-                ),
-                "quantity": st.column_config.TextColumn("수량", width=120),
-                "location": st.column_config.TextColumn("위치", width=150),
-                "confidence": st.column_config.ProgressColumn(
-                    "신뢰도",
-                    min_value=0.0,
-                    max_value=1.0,
-                    width=100
-                )
-            },
-            use_container_width=True,
-            hide_index=True
-        )
+        st.dataframe(df, use_container_width=True, hide_index=True)
 
         # JSON 형식 다운로드
         json_data = {
@@ -341,11 +318,7 @@ def main():
         if st.session_state.uploaded_image is not None:
             try:
                 image = Image.open(st.session_state.uploaded_image)
-                st.image(
-                    image,
-                    caption=st.session_state.uploaded_image.name,
-                    use_column_width=True
-                )
+                st.image(image, caption=st.session_state.uploaded_image.name, width=500)
             except Exception as e:
                 st.error(f"이미지를 표시할 수 없습니다: {str(e)}")
 
