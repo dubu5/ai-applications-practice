@@ -1,6 +1,6 @@
 # VibeCoding 프로젝트 모음
 
-학습과 실무를 위한 세 가지 프로젝트를 진행 중입니다.
+인공지능활용실습 과정을 따라 단계별로 만든 프로젝트 모음입니다.
 
 ## 프로젝트 구조
 
@@ -8,7 +8,9 @@
 VibeCoding/
 ├── Study-01/          # 손글씨 숫자 인식 (Desktop & Web)
 ├── Study-02/          # 할 일 관리 앱 (TODO App)
-└── Study-03/          # 상식 퀴즈 게임 (React + Node.js)
+├── Study-03/          # 상식 퀴즈 게임 (React + Node.js)
+├── Study-04/          # 냉장고 재료 인식 & 레시피 추천 (Streamlit + OpenRouter)
+└── Study-05/          # 에이전트 팀으로 만든 AI 공감 다이어리 / PDF 요약 AI
 ```
 
 ---
@@ -105,6 +107,47 @@ npm run dev:web       # http://localhost:5173
 
 ---
 
+## Study-04: 냉장고 재료 인식 & 레시피 추천
+
+냉장고 사진을 올리면 AI가 재료를 인식하고, 그 재료로 만들 수 있는 레시피를 추천하는 웹앱
+
+### 개요
+- 기술 스택: Python + Streamlit, OpenRouter(무료 비전 모델)
+- 단계: 1단계 이미지 인식 → 2단계 레시피 추천 → 3단계 사용자/레시피 저장(PRD만 작성)
+- 문서: `PRD_step1~3.md`, `RUN_GUIDE.md`, `API-TEST-REPORT.md`, `IMAGE-RECOGNITION-FINDINGS.md`
+
+### 서브에이전트 (`Study-04/.claude/agents/`)
+| 에이전트 | 역할 |
+|---|---|
+| code-bug-analyzer | 코드 버그 분석 |
+| performance-optimizer | 성능 최적화 |
+| ux-design-advisor | UX 분석 (결과: `UX_ANALYSIS_REPORT.md`) |
+
+### 실행
+```bash
+cd Study-04
+pip install -r requirements.txt
+# .env 에 OPENROUTER_API_KEY 설정 (커밋 금지)
+streamlit run app.py
+```
+
+---
+
+## Study-05: 에이전트 팀으로 만든 두 개의 웹앱
+
+서브에이전트 5명(PM, 백엔드, 프런트엔드, QA, AI 통합)이 역할을 나눠 개발
+
+| 앱 | 설명 | 실행 |
+|---|---|---|
+| AI 공감 다이어리 | 한 줄 일기 → 감정 분석 + 공감 메시지 | `Study-05/start.bat` (8765) |
+| PDF 요약 AI | PDF 업로드 → 간단/일반/상세 요약 | `Study-05/start_pdf.bat` (8766) |
+
+- 브라우저 ↔ 로컬 Python 서버 ↔ OpenRouter 구조로 API 키는 서버(`.env`)에만 존재
+- PDF 텍스트는 브라우저(PDF.js)에서 추출하고 PDF 파일 자체는 전송하지 않음
+- 자세한 내용: [Study-05/README.md](Study-05/README.md)
+
+---
+
 ## 빠른 링크
 
 ### Study-01
@@ -119,6 +162,12 @@ npm run dev:web       # http://localhost:5173
 - [상세 README](Study-03/README.md)
 - API 명세 및 스키마 참고
 - 테스트: `npm run test:integration`
+
+### Study-04
+- [실행 가이드](Study-04/RUN_GUIDE.md), [UX 분석 보고서](Study-04/UX_ANALYSIS_REPORT.md)
+
+### Study-05
+- [상세 README](Study-05/README.md), [PDF 요약 PRD](Study-05/PRD_PDF_Summary_App.md)
 
 ---
 
@@ -136,4 +185,4 @@ npm run test     # 테스트
 
 ---
 
-**Last Updated**: 2026-11-08
+**Last Updated**: 2026-12-06

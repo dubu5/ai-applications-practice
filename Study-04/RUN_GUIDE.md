@@ -115,7 +115,7 @@ streamlit run app.py
 
 ### 모델 정보
 ```
-모델: nvidia/nemotron-3.5-super-vl:free
+모델: google/gemma-4-26b-a4b-it:free
 타입: Vision + Language 모델
 최대 토큰: 2000+
 온도(Temperature): 0.5 (정확한 분석)

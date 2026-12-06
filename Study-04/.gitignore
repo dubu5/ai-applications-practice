@@ -32,9 +32,11 @@ logs/
 
 # Data & Reports
 data/results/
+data/*.json
 reports/
 *.csv
 *.json.bak
+.backups/
 
 # OS
 Thumbs.db
