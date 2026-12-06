@@ -10,7 +10,8 @@ VibeCoding/
 ├── Study-02/          # 할 일 관리 앱 (TODO App)
 ├── Study-03/          # 상식 퀴즈 게임 (React + Node.js)
 ├── Study-04/          # 냉장고 재료 인식 & 레시피 추천 (Streamlit + OpenRouter)
-└── Study-05/          # 에이전트 팀으로 만든 AI 공감 다이어리 / PDF 요약 AI
+├── Study-05/          # 에이전트 팀으로 만든 AI 공감 다이어리 / PDF 요약 AI
+└── Study-06/          # MCP 연동 (노션, Context7, Playwright, GitHub) + 쇼핑 리스트 앱
 ```
 
 ---
@@ -148,6 +149,15 @@ streamlit run app.py
 
 ---
 
+## Study-06: MCP 연동
+
+노션·Sequential Thinking·Context7·Playwright·GitHub MCP를 연결해 보고, 쇼핑 리스트 앱을 Playwright로 자동 테스트한 뒤 GitHub MCP로 업로드
+
+- 결과물: `Study-06/shopping-list.html` (저장소: [dubu5/shopping-list-app](https://github.com/dubu5/shopping-list-app))
+- 자세한 내용: [Study-06/README.md](Study-06/README.md)
+
+---
+
 ## 빠른 링크
 
 ### Study-01
@@ -165,6 +175,9 @@ streamlit run app.py
 
 ### Study-04
 - [실행 가이드](Study-04/RUN_GUIDE.md), [UX 분석 보고서](Study-04/UX_ANALYSIS_REPORT.md)
+
+### Study-06
+- [상세 README](Study-06/README.md)
 
 ### Study-05
 - [상세 README](Study-05/README.md), [PDF 요약 PRD](Study-05/PRD_PDF_Summary_App.md)
