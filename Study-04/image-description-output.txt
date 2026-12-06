@@ -1,0 +1,29 @@
+﻿IMAGE RECOGNITION RESULT
+Generated: 2026-12-06 13:08:55
+
+MODEL: nvidia/nemotron-3.5-super-vl:free
+IMAGE: test_image.png
+
+DESCRIPTION:
+?????????????????????????????????????????
+Based on the image provided, here is a detailed description:
+
+**Shapes and Colors:**
+*   **Top Left:** A solid red rectangle with a thin black outline.
+*   **Top Right:** A solid blue circle with a thin black outline.
+*   **Bottom Center:** A solid green triangle pointing upwards, with a thin black outline. It occupies the lower central portion of the frame.
+
+**Text:**
+*   **On the Triangle:** The words "Test Image" are written in black text, centered across the middle of the green triangle.
+*   **Below the Triangle:** A caption reads "Red Rectangle, Blue Circle, Green Triangl" in black text. The final word appears to be cut off at the edge of the image (likely intended to be "Triangle").
+
+**Background:**
+*   The background is plain white.
+?????????????????????????????????????????
+
+METADATA:
+  Prompt Tokens: 305
+  Completion Tokens: 699
+  Total Tokens: 1004
+  Finish Reason: stop
+  Response Time: 4.4949384s
