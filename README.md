@@ -46,16 +46,18 @@ python app.py  # http://localhost:5000
 
 ## Study-02: 할 일 관리 앱
 
-일일 작업을 관리하는 TODO 애플리케이션
+브라우저에서 바로 쓰는 가벼운 TODO 앱 (외부 라이브러리 없는 순수 HTML·CSS·JavaScript)
 
 ### 개요
 - 목적: 효율적인 작업 관리
-- 구조: 클라이언트 기반 앱
+- 구조: 클라이언트 기반 앱 (데이터는 localStorage에 저장)
 
 ### 주요 기능
-- 할 일 추가/삭제
-- 우선순위 관리
-- 진행 상태 추적
+- 할 일 추가/삭제, 자동 저장
+- 카테고리 필터
+- 진행률 추적
+- 다크 모드
+- 모바일 최적화, 키보드 단축키
 
 ### 폴더
 - `todo-app/` — 메인 애플리케이션
@@ -93,10 +95,24 @@ npm run dev:server    # http://localhost:3000
 npm run dev:web       # http://localhost:5173
 ```
 
-### 커스텀 명령어
-- `/quiz-add` — 새 문제 자동 생성 및 추가
-- `/quiz-validate` — 문제 품질 검증
-- `/quiz-range` — 특정 범위 문제 분석
+### 커스텀 명령어 (`Study-03/.claude/commands/`)
+| 구분 | 명령어 | 설명 |
+|---|---|---|
+| 문제 관리 | `/quiz-add` | 카테고리·난이도를 지정하면 새 문제 자동 생성 및 추가 |
+| | `/quiz-validate` | '가장', '최초' 같은 모호한 최상급 표현 검사 |
+| | `/quiz-check` | 정답 정확성, 중복, 모호성 검증 |
+| | `/quiz-range` | 특정 범위 문제의 난이도·정답 분포 분석 |
+| | `/quiz-daily` | 구조 분석 → 품질 검증 → 중복 제거 → 백업 일괄 실행 |
+| 게임 통계 | `/quiz-stats` | 플레이어 통계와 성능 지표 분석 |
+| | `/quiz-leaderboard` | 순위표 조회·관리 |
+| 교사 대시보드 | `/quiz-teacher-students` | 학생 성적 현황과 개별 상세 |
+| | `/quiz-teacher-analysis` | 카테고리·난이도별 심층 분석 |
+| | `/quiz-teacher-compare` | 여러 학생 성적 비교 |
+| | `/quiz-teacher-weak-points` | 학생의 약점 영역 파악 |
+| | `/quiz-teacher-insights` | 학습 패턴 분석과 교수 전략 |
+| | `/quiz-teacher-report` | 종합 성적 보고서 생성 |
+| | `/quiz-teacher-dashboard` | 교사용 명령어를 한 번에 통합 실행 |
+| | `/export-report` | 보고서를 CSV 또는 PDF로 내보내기 |
 
 ### 점수 계산
 - 기본: 정답 시 10점 × 난이도 계수
@@ -114,7 +130,7 @@ npm run dev:web       # http://localhost:5173
 
 ### 개요
 - 기술 스택: Python + Streamlit, OpenRouter(무료 비전 모델)
-- 단계: 1단계 이미지 인식 → 2단계 레시피 추천 → 3단계 사용자/레시피 저장(PRD만 작성)
+- 단계: 1단계 이미지 인식 → 2단계 레시피 추천 → 3단계 회원가입/로그인(argon2 해시), 레시피 저장·즐겨찾기, 평점 (`app.py`에 구현, 데이터는 `data/*.json`)
 - 문서: `PRD_step1~3.md`, `RUN_GUIDE.md`, `API-TEST-REPORT.md`, `IMAGE-RECOGNITION-FINDINGS.md`
 
 ### 서브에이전트 (`Study-04/.claude/agents/`)
@@ -176,11 +192,11 @@ streamlit run app.py
 ### Study-04
 - [실행 가이드](Study-04/RUN_GUIDE.md), [UX 분석 보고서](Study-04/UX_ANALYSIS_REPORT.md)
 
-### Study-06
-- [상세 README](Study-06/README.md)
-
 ### Study-05
 - [상세 README](Study-05/README.md), [PDF 요약 PRD](Study-05/PRD_PDF_Summary_App.md)
+
+### Study-06
+- [상세 README](Study-06/README.md)
 
 ---
 
